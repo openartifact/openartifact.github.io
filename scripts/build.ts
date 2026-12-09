@@ -121,7 +121,12 @@ try {
   // Landing first: its build owns the root of _site, the docs builds add subdirectories.
   // It lists the formats of the release it links to.
   build({ OA_TARGET: 'landing', OA_SRC_DIR: latestDir, OA_DEMO: demo ? '1' : '', ...latestEnv })
-  if (demo) cpSync(demo, join(out, 'demo'), { recursive: true })
+  if (demo) {
+    cpSync(demo, join(out, 'demo'), { recursive: true })
+    // The service worker's offline page addresses its icon and script from the server root; the demo
+    // has no service worker and lives below /demo/. Releases before openartifact#578 still ship it.
+    rmSync(join(out, 'demo', 'offline.html'), { force: true })
+  }
 
   // Old tags are built with today's theme and sidebar: their pages may link to
   // files that moved later, which must not block publishing.
