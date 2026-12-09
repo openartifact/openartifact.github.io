@@ -30,7 +30,7 @@ test.skipIf(!have)('the sidebar links every docs page exactly once', () => {
       if (i.items) walk(i.items as typeof items)
     }
   }
-  walk(buildSidebar(docs) as { link?: string; items?: unknown[] }[])
+  for (const items of Object.values(buildSidebar(docs))) walk(items as { link?: string; items?: unknown[] }[])
 
   expect(new Set(links).size).toBe(links.length)
   const want = docsPages(docs).map((p) => (p === 'README' ? '/' : `/${p.replace(/\/?README$/, '/')}`))
