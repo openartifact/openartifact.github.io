@@ -10,7 +10,7 @@ import { describePages } from './description'
 import { base, docsDir, env, isLanding, kind, repoSlug, siteOrigin } from './env'
 import { listFormats } from './formats'
 import { repoLinks } from './links'
-import { buildSidebar } from './sidebar'
+import { buildSidebar, hasZh } from './sidebar'
 import { ghSlug } from './slug'
 
 const origin = process.env.OA_SITE_ORIGIN ?? siteOrigin
@@ -41,6 +41,18 @@ const nav: DefaultTheme.NavItem[] = isLanding
       { text: 'Releases', link: `${github}/releases` },
     ]
 
+// The Chinese translation (docs/zh) is a VitePress locale under /zh/: the theme's language menu
+// switches between the same page in both trees. Releases before the translation have no locale.
+const zh = !isLanding && hasZh(docsDir)
+const zhNav: DefaultTheme.NavItem[] = [
+  { text: '首页', link: siteRoot, noIcon: true },
+  { text: '指南', link: '/zh/getting-started/installation', activeMatch: '/zh/getting-started/' },
+  { text: '格式', link: '/zh/formats/', activeMatch: '/zh/formats/' },
+  // The reference is generated from the code and is not translated.
+  { text: '参考(英文)', link: '/reference/', activeMatch: '/reference/' },
+  { text: '版本发布', link: `${github}/releases` },
+]
+
 // Only /latest/ and the landing page are indexed: dev is unreleased, vX.Y are older.
 const indexed = isLanding || kind === 'latest'
 const robotsNoindex: HeadConfig = ['meta', { name: 'robots', content: 'noindex' }]
@@ -55,6 +67,30 @@ export default defineConfig({
   outDir,
   cacheDir: `.vitepress/cache/${isLanding ? 'landing' : env.version}`,
   cleanUrls: true,
+  locales: zh
+    ? {
+        root: { label: 'English', lang: 'en-US' },
+        zh: {
+          label: '简体中文',
+          lang: 'zh-CN',
+          link: '/zh/',
+          description: '支持多种包格式的自托管制品仓库。',
+          titleTemplate: `:title | OpenArtifact ${label}`,
+          themeConfig: {
+            nav: navTargets(scope, zhNav),
+            editLink: { pattern: `${github}/edit/main/docs/:path`, text: '在 GitHub 上编辑此页' },
+            outline: { level: [2, 3], label: '本页内容' },
+            docFooter: { prev: '上一页', next: '下一页' },
+            langMenuLabel: '切换语言',
+            returnToTopLabel: '回到顶部',
+            sidebarMenuLabel: '菜单',
+            darkModeSwitchLabel: '外观',
+            lightModeSwitchTitle: '切换到浅色模式',
+            darkModeSwitchTitle: '切换到深色模式',
+          },
+        },
+      }
+    : undefined,
   // README.md is the directory index on GitHub and on the site.
   rewrites: isLanding
     ? undefined
