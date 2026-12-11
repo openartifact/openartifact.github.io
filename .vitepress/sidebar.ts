@@ -139,6 +139,7 @@ const groups: { text: string; zh: string; dir: string; open?: boolean; items: En
       ['Tekton catalog', 'integrations/tekton'],
       ['Konflux', 'integrations/konflux'],
       ['Konflux image-controller', 'integrations/konflux-image-controller'],
+      ['Issue trackers', 'integrations/issue-trackers'],
       ['Declarative configuration', 'integrations/declarative'],
       ['MCP server', 'integrations/mcp'],
       ['REST API', 'integrations/api'],
