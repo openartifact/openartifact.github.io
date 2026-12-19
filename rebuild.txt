@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: The OpenArtifact Authors
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Written by openartifact/openartifact (docs-site-trigger.yml); its content only makes the commit unique.
+source: openartifact/openartifact@a9b93eb4aceaa057ba57336cf190b2f1ae15f551 (main)
