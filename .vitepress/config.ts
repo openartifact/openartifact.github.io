@@ -10,7 +10,7 @@ import { describePages } from './description'
 import { base, docsDir, env, isLanding, kind, repoSlug, siteOrigin } from './env'
 import { listFormats } from './formats'
 import { repoLinks } from './links'
-import { buildSidebar, hasZh } from './sidebar'
+import { buildSidebar, hasZh, sitePages } from './sidebar'
 import { ghSlug } from './slug'
 
 const origin = process.env.OA_SITE_ORIGIN ?? siteOrigin
@@ -145,6 +145,10 @@ export default defineConfig({
         { find: /^simple-icons$/, replacement: resolve('node_modules/simple-icons') },
         // The markdown lives in another checkout, outside this repo's node_modules.
         { find: /^vue(\/.*)?$/, replacement: `${resolve('node_modules/vue')}$1` },
+        // The language menu links the same page in the other language only when
+        // that page exists (the reference and the development guide are English
+        // only); otherwise it links the other language's home.
+        { find: /^\.\.\/composables\/langs(\.js)?$/, replacement: resolve('.vitepress/theme/langs.ts') },
       ],
     },
     server: { fs: { allow: [resolve('.'), env.srcDir] } },
@@ -158,6 +162,8 @@ export default defineConfig({
     siteTitle: false,
     nav: navTargets(scope, nav),
     sidebar: isLanding ? undefined : buildSidebar(docsDir),
+    // Read by theme/langs.ts.
+    pages: zh ? sitePages(docsDir) : undefined,
     socialLinks: [{ icon: 'github', link: github }],
     // The landing page has nothing to index; its search (LandingSearch.vue) hands queries to the latest docs.
     search: isLanding ? undefined : { provider: 'local' },
