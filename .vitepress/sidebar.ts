@@ -184,6 +184,7 @@ const groups: { text: string; zh: string; dir: string; open?: boolean; items: En
     dir: 'development',
     items: [
       ['Development guide', 'development/README'],
+      ['Dev container', 'development/devcontainer'],
       ['Architecture', 'development/architecture'],
       ['Adding a format', 'development/adding-a-format'],
       ['Testing', 'development/testing'],
