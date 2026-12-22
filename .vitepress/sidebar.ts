@@ -184,6 +184,7 @@ const groups: { text: string; zh: string; dir: string; open?: boolean; items: En
     dir: 'development',
     items: [
       ['Development guide', 'development/README'],
+      ['Dev container', 'development/devcontainer'],
       ['Architecture', 'development/architecture'],
       ['Adding a format', 'development/adding-a-format'],
       ['Testing', 'development/testing'],
@@ -329,6 +330,25 @@ export function docsPages(docsDir: string): string[] {
       if (e.isDirectory()) {
         if (path !== 'reference/api' && path !== 'assets') walk(path)
       } else if (e.name.endsWith('.md')) out.push(path.slice(0, -'.md'.length))
+    }
+  }
+  walk('')
+  return out.sort()
+}
+
+/**
+ * Every page of the site as VitePress names it (`page.relativePath`: README.md
+ * rewritten to index.md), so the language menu can tell whether the other
+ * language has the page.
+ */
+export function sitePages(docsDir: string): string[] {
+  const out: string[] = []
+  const walk = (rel: string): void => {
+    for (const e of readdirSync(join(docsDir, rel), { withFileTypes: true })) {
+      const path = posix.join(rel, e.name)
+      if (e.isDirectory()) {
+        if (path !== 'assets') walk(path)
+      } else if (e.name.endsWith('.md')) out.push(path.replace(/(^|\/)README\.md$/, '$1index.md'))
     }
   }
   walk('')
