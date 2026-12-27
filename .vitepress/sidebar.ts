@@ -69,6 +69,7 @@ const groups: { text: string; zh: string; dir: string; open?: boolean; items: En
       ['Pub', 'formats/pub'],
       ['Swift', 'formats/swift'],
       ['Terraform / OpenTofu', 'formats/terraform'],
+      ['Void Linux (xbps)', 'formats/xbps'],
     ],
   },
   {
@@ -234,6 +235,7 @@ const zhLabels: Record<string, string> = {
   'formats/rubygems': 'RubyGems',
   'formats/swift': 'Swift',
   'formats/terraform': 'Terraform / OpenTofu',
+  'formats/xbps': 'Void Linux (xbps)',
   'getting-started/configuration': '配置',
   'getting-started/first-repository': '第一个仓库',
   'getting-started/installation': '安装',
